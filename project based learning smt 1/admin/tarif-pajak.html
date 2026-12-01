@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manajemen Tarif Pajak | SIPO-UMKM</title>
+  
+  <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- Custom CSS (Plus Jakarta Sans & Pixel Fonts) -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <div class="admin-wrapper">
+    
+    <!-- ================= SIDEBAR DESKTOP ================= -->
+    <aside class="admin-sidebar d-none d-lg-flex">
+      <a href="dashboard.html" class="sidebar-brand">
+        <div class="bg-warning text-dark rounded p-2 d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;">
+          <i class="bi bi-shield-lock-fill fs-5"></i>
+        </div>
+        <div>
+          <span class="font-pixel fs-6 text-white fw-bold d-block">SIP-UMKM</span>
+          <small class="badge-pixel badge-pixel-sm bg-warning text-dark">PANEL ADMIN</small>
+        </div>
+      </a>
+
+      <ul class="sidebar-menu">
+        <li class="menu-item"><a href="dashboard.html" class="menu-link"><i class="bi bi-speedometer2"></i> <span>Dashboard</span></a></li>
+        <li class="menu-item"><a href="data-umkm.html" class="menu-link"><i class="bi bi-buildings"></i> <span>Data UMKM</span></a></li>
+        <li class="menu-item"><a href="verifikasi.html" class="menu-link"><i class="bi bi-patch-check"></i> <span>Verifikasi Bayar</span></a></li>
+        <li class="menu-item"><a href="laporan.html" class="menu-link"><i class="bi bi-file-earmark-bar-graph"></i> <span>Laporan Rekap</span></a></li>
+        <li class="menu-item"><a href="tarif-pajak.html" class="menu-link active"><i class="bi bi-percent"></i> <span>Tarif Pajak</span></a></li>
+      </ul>
+
+      <div class="p-3 border-top border-secondary-subtle">
+        <a href="../index.html" class="btn btn-sm btn-outline-light w-100 mb-2">Halaman Depan</a>
+        <button class="btn btn-sm btn-danger w-100" onclick="logout()">Keluar</button>
+      </div>
+    </aside>
+
+    <!-- ================= OFFCANVAS SIDEBAR (MOBILE) ================= -->
+    <div class="offcanvas offcanvas-start bg-navy text-white" tabindex="-1" id="offcanvasAdminSidebar" style="background-color: var(--primary-navy); width: 280px;">
+      <div class="offcanvas-header border-bottom border-secondary">
+        <div class="d-flex align-items-center gap-2">
+          <span class="font-pixel fs-6 text-white fw-bold">SIP-UMKM</span>
+          <span class="badge-pixel badge-pixel-sm bg-warning text-dark">ADMIN</span>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+      </div>
+      <div class="offcanvas-body p-0 d-flex flex-column">
+        <ul class="sidebar-menu">
+          <li class="menu-item"><a href="dashboard.html" class="menu-link"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+          <li class="menu-item"><a href="data-umkm.html" class="menu-link"><i class="bi bi-buildings"></i> Data UMKM</a></li>
+          <li class="menu-item"><a href="verifikasi.html" class="menu-link"><i class="bi bi-patch-check"></i> Verifikasi Bayar</a></li>
+          <li class="menu-item"><a href="laporan.html" class="menu-link"><i class="bi bi-file-earmark-bar-graph"></i> Laporan Rekap</a></li>
+          <li class="menu-item"><a href="tarif-pajak.html" class="menu-link active"><i class="bi bi-percent"></i> Tarif Pajak</a></li>
+        </ul>
+        <div class="p-3 mt-auto border-top border-secondary">
+          <a href="../index.html" class="btn btn-sm btn-outline-light w-100 mb-2">Halaman Depan</a>
+          <button class="btn btn-sm btn-danger w-100" onclick="logout()">Keluar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= KONTEN UTAMA ================= -->
+    <div class="admin-main">
+      
+      <!-- Topbar Header -->
+      <header class="admin-topbar">
+        <div class="d-flex align-items-center gap-3">
+          <button class="btn btn-outline-secondary d-lg-none py-1 px-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasAdminSidebar">
+            <i class="bi bi-list fs-5"></i>
+          </button>
+          <div>
+            <h5 class="fw-bold mb-0 text-dark">Pengaturan Master Tarif Pajak</h5>
+            <small class="text-muted">Konfigurasi persentase tarif terhubung langsung ke kalkulator user</small>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="btn btn-teal d-flex align-items-center gap-2" onclick="bukaModalTambahTarif()">
+            <i class="bi bi-plus-circle-fill"></i>
+            <span>Tambah Tarif Baru</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Isi Halaman Tarif Pajak -->
+      <main class="admin-content">
+        
+        <!-- Info Banner Regulasi Pajak -->
+        <div class="alert alert-info border-info d-flex align-items-center gap-3 p-3 rounded-3 mb-4 shadow-sm">
+          <div class="fs-2 text-primary">
+            <i class="bi bi-info-circle-fill"></i>
+          </div>
+          <div>
+            <strong class="text-dark">Integrasi Skema Regulasi Pajak Terkini:</strong>
+            <p class="small text-secondary mb-0">
+              Perubahan tarif pada tabel di bawah akan secara langsung memperbarui persentase kalkulasi pada kalkulator PPh Final di dashboard dan halaman hitung pajak wajib pajak UMKM.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tabel Master Tarif Pajak -->
+        <div class="card-custom bg-white overflow-hidden mb-4">
+          <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+            <h6 class="fw-bold mb-0 text-dark">Daftar Skema Tarif Pajak</h6>
+            <span class="badge-pixel badge-pixel-level">LIVE LOCALSTORAGE SYNC</span>
+            <span class="badge-pixel badge-pixel-sm bg-warning text-dark">Total: <span id="totalTarif">0</span> Skema</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-custom align-middle mb-0">
+              <thead>
+                <tr>
+                  <th style="width: 120px;">ID Tarif</th>
+                  <th>Nama Skema Tarif</th>
+                  <th class="text-center" style="width: 140px;">Persentase</th>
+                  <th>Keterangan / Dasar Hukum</th>
+                  <th style="width: 120px;">Status</th>
+                  <th class="text-center" style="width: 120px;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyTarif">
+                <!-- Render dinamis via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </main>
+
+      <!-- Footer Admin --> 
+      <footer class="footer-main px-4">
+        <small class="text-muted">SIP-UMKM &copy; 2026 &bull; Panel Petugas Pajak</small>
+      </footer>
+
+    </div>
+
+  </div>
+
+  <!-- ================= MODAL TAMBAH / UBAH TARIF ================= -->
+  <div class="modal fade" id="modalFormTarif" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg" style="border-radius: 14px;">
+        <div class="modal-header border-bottom pb-3">
+          <div>
+            <span class="badge-pixel badge-pixel-level mb-1">✦ MASTER TARIF ✦</span>
+            <h5 class="modal-title fw-bold text-dark" id="modalTarifTitle">Tambah Skema Tarif</h5>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <form id="formTarif" onsubmit="event.preventDefault(); simpanDataTarif();">
+          <div class="modal-body py-4">
+            <input type="hidden" id="editTarifId" value="">
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold small text-secondary">Nama Skema Tarif</label>
+              <input type="text" id="inputTarifNama" class="form-control" placeholder="Contoh: PPh Final UMKM (PP 55/2022)" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold small text-secondary">Persentase Tarif (%)</label>
+              <div class="input-group">
+                <input type="number" step="0.01" min="0" max="100" id="inputTarifPersen" class="form-control fw-bold" placeholder="0.5" required>
+                <span class="input-group-text fw-bold">%</span>
+              </div>
+              <small class="text-muted">Gunakan titik (.) untuk desimal, contoh: 0.5</small>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold small text-secondary">Keterangan / Landasan Regulasi</label>
+              <textarea id="inputTarifKeterangan" class="form-control" rows="3" placeholder="Contoh: Dikenakan atas peredaran bruto tertentu sesuai aturan perpajakan." required></textarea>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold small text-secondary">Status Keaktifan</label>
+              <select id="inputTarifStatus" class="form-select" required>
+                <option value="Aktif">Aktif (Tersedia di Kalkulator)</option>
+                <option value="Nonaktif">Nonaktif</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="modal-footer border-top">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-teal px-4 fw-bold">Simpan Tarif</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Core Script SIP-UMKM -->
+  <script src="../js/app.js"></script>
+
+  <!-- Script Manajemen Tarif Pajak -->
+  <script>
+    let listTarif = [];
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const user = getCurrentUser();
+      if (!user || user.role !== 'admin') {
+        window.location.href = '../index.html';
+        return;
+      }
+
+      renderTableTarif();
+    });
+
+    function getMasterTarif() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.TARIF) || '[]');
+    }
+
+    function setMasterTarif(data) {
+      localStorage.setItem(STORAGE_KEYS.TARIF, JSON.stringify(data));
+    }
+
+    function renderTableTarif() {
+      listTarif = getMasterTarif();
+      const tbody = document.getElementById('tbodyTarif');
+      tbody.innerHTML = '';
+
+      listTarif.forEach(t => {
+        const tr = document.createElement('tr');
+        const badgeStatus = t.status === 'Aktif'
+          ? `<span class="badge bg-success-subtle text-success">Aktif</span>`
+          : `<span class="badge bg-secondary">Nonaktif</span>`;
+
+        tr.innerHTML = `
+          <td><span class="font-pixel-sub text-primary fw-bold">${t.id}</span></td>
+          <td><strong>${t.nama}</strong></td>
+          <td class="text-center">
+            <span class="badge-pixel badge-pixel-level font-pixel-sub fs-6">${t.persen}%</span>
+          </td>
+          <td><small class="text-muted">${t.keterangan}</small></td>
+          <td>${badgeStatus}</td>
+          <td class="text-center">
+            <button class="btn btn-sm btn-outline-primary py-1 px-2" onclick="bukaModalEditTarif('${t.id}')" title="Ubah Tarif">
+              <i class="bi bi-pencil-fill me-1"></i> Ubah
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function bukaModalTambahTarif() {
+      document.getElementById('editTarifId').value = '';
+      document.getElementById('modalTarifTitle').textContent = 'Tambah Skema Tarif Pajak Baru';
+      
+      document.getElementById('inputTarifNama').value = '';
+      document.getElementById('inputTarifPersen').value = '';
+      document.getElementById('inputTarifKeterangan').value = '';
+      document.getElementById('inputTarifStatus').value = 'Aktif';
+
+      const modal = new bootstrap.Modal(document.getElementById('modalFormTarif'));
+      modal.show();
+    }
+
+    function bukaModalEditTarif(id) {
+      const tarif = listTarif.find(t => t.id === id);
+      if (!tarif) return;
+
+      document.getElementById('editTarifId').value = tarif.id;
+      document.getElementById('modalTarifTitle').textContent = 'Ubah Tarif: ' + tarif.nama;
+
+      document.getElementById('inputTarifNama').value = tarif.nama;
+      document.getElementById('inputTarifPersen').value = tarif.persen;
+      document.getElementById('inputTarifKeterangan').value = tarif.keterangan;
+      document.getElementById('inputTarifStatus').value = tarif.status;
+
+      const modal = new bootstrap.Modal(document.getElementById('modalFormTarif'));
+      modal.show();
+    }
+
+    function simpanDataTarif() {
+      const editId = document.getElementById('editTarifId').value;
+      const data = getMasterTarif();
+
+      const nama = document.getElementById('inputTarifNama').value.trim();
+      const persen = parseFloat(document.getElementById('inputTarifPersen').value);
+      const keterangan = document.getElementById('inputTarifKeterangan').value.trim();
+      const status = document.getElementById('inputTarifStatus').value;
+
+      if (isNaN(persen)) {
+        alert('Mohon masukkan persentase tarif yang valid.');
+        return;
+      }
+
+      if (editId) {
+        // Mode Update
+        const index = data.findIndex(t => t.id === editId);
+        if (index !== -1) {
+          data[index] = {
+            ...data[index],
+            nama, persen, keterangan, status
+          };
+        }
+      } else {
+        // Mode Insert
+        const newId = 'TRF-' + (data.length + 1).toString().padStart(2, '0');
+        data.push({
+          id: newId,
+          nama, persen, keterangan, status
+        });
+      }
+
+      setMasterTarif(data);
+
+      const modalEl = document.getElementById('modalFormTarif');
+      const modal = bootstrap.Modal.getInstance(modalEl);
+      if (modal) modal.hide();
+
+      renderTableTarif();
+      alert('Perubahan tarif berhasil disimpan ke localStorage dan terintegrasi otomatis ke kalkulator user!');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | SIPO-UMKM</title>
+  
+  <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Custom CSS (Plus Jakarta Sans & Pixel Fonts) -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <div class="admin-wrapper">
+    
+    <!-- ================= SIDEBAR DESKTOP ================= -->
+    <aside class="admin-sidebar d-none d-lg-flex">
+      <a href="dashboard.html" class="sidebar-brand">
+        <div class="bg-warning text-dark rounded p-2 d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;">
+          <i class="bi bi-shield-lock-fill fs-5"></i>
+        </div>
+        <div>
+          <span class="font-pixel fs-6 text-white fw-bold d-block">SIPO-UMKM</span>
+          <small class="badge-pixel badge-pixel-sm bg-warning text-dark">PANEL ADMIN</small>
+        </div>
+      </a>
+
+      <ul class="sidebar-menu">
+        <li class="menu-item">
+          <a href="dashboard.html" class="menu-link active">
+            <i class="bi bi-speedometer2"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="data-umkm.html" class="menu-link">
+            <i class="bi bi-buildings"></i>
+            <span>Data UMKM</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="verifikasi.html" class="menu-link">
+            <i class="bi bi-patch-check"></i>
+            <span>Verifikasi Bayar</span>
+            <span id="badgeAntreanSidebar" class="badge bg-warning text-dark ms-auto font-pixel-sub" style="font-size: 0.65rem;">0</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="laporan.html" class="menu-link">
+            <i class="bi bi-file-earmark-bar-graph"></i>
+            <span>Laporan Rekap</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="tarif-pajak.html" class="menu-link">
+            <i class="bi bi-percent"></i>
+            <span>Tarif Pajak</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="p-3 border-top border-secondary-subtle">
+        <div class="small text-light opacity-75 mb-2">Simulasi Pengguna</div>
+        <a href="../index.html" class="btn btn-sm btn-outline-light w-100 mb-2">
+          <i class="bi bi-house me-1"></i> Ke Halaman Depan
+        </a>
+        <button class="btn btn-sm btn-danger w-100" onclick="logout()">
+          <i class="bi bi-box-arrow-right me-1"></i> Keluar
+        </button>
+      </div>
+    </aside>
+
+    <!-- ================= OFFCANVAS SIDEBAR (MOBILE) ================= -->
+    <div class="offcanvas offcanvas-start bg-navy text-white" tabindex="-1" id="offcanvasAdminSidebar" style="background-color: var(--primary-navy); width: 280px;">
+      <div class="offcanvas-header border-bottom border-secondary">
+        <div class="d-flex align-items-center gap-2">
+          <span class="font-pixel fs-6 text-white fw-bold">SIP-UMKM</span>
+          <span class="badge-pixel badge-pixel-sm bg-warning text-dark">ADMIN</span>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+      </div>
+      <div class="offcanvas-body p-0 d-flex flex-column">
+        <ul class="sidebar-menu">
+          <li class="menu-item"><a href="dashboard.html" class="menu-link active"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+          <li class="menu-item"><a href="data-umkm.html" class="menu-link"><i class="bi bi-buildings"></i> Data UMKM</a></li>
+          <li class="menu-item"><a href="verifikasi.html" class="menu-link"><i class="bi bi-patch-check"></i> Verifikasi Bayar</a></li>
+          <li class="menu-item"><a href="laporan.html" class="menu-link"><i class="bi bi-file-earmark-bar-graph"></i> Laporan Rekap</a></li>
+          <li class="menu-item"><a href="tarif-pajak.html" class="menu-link"><i class="bi bi-percent"></i> Tarif Pajak</a></li>
+        </ul>
+        <div class="p-3 mt-auto border-top border-secondary">
+          <a href="../index.html" class="btn btn-sm btn-outline-light w-100 mb-2">Halaman Depan</a>
+          <button class="btn btn-sm btn-danger w-100" onclick="logout()">Keluar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= KONTEN UTAMA ADMIN ================= -->
+    <div class="admin-main">
+      
+      <!-- Topbar Header -->
+      <header class="admin-topbar">
+        <div class="d-flex align-items-center gap-3">
+          <!-- Tombol toggle drawer di mobile -->
+          <button class="btn btn-outline-secondary d-lg-none py-1 px-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasAdminSidebar">
+            <i class="bi bi-list fs-5"></i>
+          </button>
+          <div>
+            <h5 class="fw-bold mb-0 text-dark">Dashboard Eksekutif Pajak UMKM</h5>
+            <small class="text-muted" id="currentDateDisplay">Kamis, 15 Oktober 2026</small>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+          <span class="badge-pixel badge-pixel-level d-none d-md-inline-block">★ SYSTEM ONLINE</span>
+          <div class="text-end d-none d-sm-block">
+            <div class="fw-bold text-dark small">Administrator Utama</div>
+            <div class="text-muted" style="font-size: 0.72rem;">NIP: 198905202015021003</div>
+          </div>
+          <div class="rounded-circle bg-secondary text-white d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">
+            <i class="bi bi-person-fill"></i>
+          </div>
+        </div>
+      </header>
+
+      <!-- Isi Halaman Dashboard -->
+      <main class="admin-content">
+        
+        <!-- 4 Card Statistik Metrik Utama -->
+        <div class="row g-3 mb-4">
+          
+          <!-- Metrik 1: Total UMKM Terdaftar -->
+          <div class="col-sm-6 col-xl-3">
+            <div class="card-custom p-3 bg-white h-100">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="text-muted small fw-semibold text-uppercase">Total UMKM</span>
+                <div class="p-2 rounded bg-primary-subtle text-primary">
+                  <i class="bi bi-shop fs-5"></i>
+                </div>
+              </div>
+              <div id="statTotalUmkm" class="fs-3 fw-bold text-dark mb-1">0</div>
+              <div class="small text-muted">Pelaku usaha terdata di basis data</div>
+            </div>
+          </div>
+
+          <!-- Metrik 2: Total Penerimaan Kas Pajak -->
+          <div class="col-sm-6 col-xl-3">
+            <div class="card-custom p-3 bg-white h-100">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="text-muted small fw-semibold text-uppercase">Penerimaan Kas</span>
+                <div class="p-2 rounded bg-success-subtle text-success">
+                  <i class="bi bi-cash-stack fs-5"></i>
+                </div>
+              </div>
+              <div id="statTotalPenerimaan" class="fs-3 fw-bold text-dark mb-1">Rp 0</div>
+              <div class="small text-success fw-semibold">
+                <i class="bi bi-check-circle me-1"></i> Dari setoran terverifikasi
+              </div>
+            </div>
+          </div>
+
+          <!-- Metrik 3: Menunggu Verifikasi -->
+          <div class="col-sm-6 col-xl-3">
+            <div class="card-custom p-3 bg-white h-100">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="text-muted small fw-semibold text-uppercase">Antrean Verifikasi</span>
+                <div class="p-2 rounded bg-warning-subtle text-warning-emphasis">
+                  <i class="bi bi-hourglass-split fs-5"></i>
+                </div>
+              </div>
+              <div id="statMenungguVerif" class="fs-3 fw-bold text-warning-emphasis mb-1 font-pixel-sub">0</div>
+              <div class="small text-muted">Transaksi menunggu tindakan</div>
+            </div>
+          </div>
+
+          <!-- Metrik 4: Tingkat Kepatuhan -->
+          <div class="col-sm-6 col-xl-3">
+            <div class="card-custom p-3 bg-white h-100">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="text-muted small fw-semibold text-uppercase">Kepatuhan Wajib Pajak</span>
+                <div class="p-2 rounded bg-info-subtle text-info-emphasis">
+                  <i class="bi bi-graph-up-arrow fs-5"></i>
+                </div>
+              </div>
+              <div id="statTingkatKepatuhan" class="fs-3 fw-bold text-dark mb-1">94.8%</div>
+              <div class="small text-muted">Rasio tepat waktu bulan berjalan</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Grafik Chart.js & Ringkasan Antrean -->
+        <div class="row g-4 mb-4">
+          
+          <!-- Grafik Penerimaan Pajak Bulanan -->
+          <div class="col-lg-8">
+            <div class="card-custom p-4 bg-white h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                  <h6 class="fw-bold text-dark mb-0">Tren Penerimaan Pajak UMKM (Tahun 2026)</h6>
+                  <small class="text-muted">Grafik penerimaan bulanan riil (dalam Rupiah)</small>
+                </div>
+                <span class="badge-pixel badge-pixel-level">PPh Final 0.5%</span>
+              </div>
+              <div style="position: relative; height: 300px; width: 100%;">
+                <canvas id="chartPenerimaanPajak"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Komposisi Kategori UMKM -->
+          <div class="col-lg-4">
+            <div class="card-custom p-4 bg-white h-100">
+              <h6 class="fw-bold text-dark mb-3">Distribusi Kategori Usaha</h6>
+              <div style="position: relative; height: 220px;">
+                <canvas id="chartKategoriUmkm"></canvas>
+              </div>
+              <div class="text-center mt-3">
+                <small class="text-muted">Kuliner & Kafe mendominasi kontribusi PPh Final terbesar.</small>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Tabel Pembayaran Terkini Menunggu Verifikasi -->
+        <div class="card-custom bg-white p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+              <h6 class="fw-bold text-dark mb-0">Pembayaran Menunggu Verifikasi Terbaru</h6>
+              <small class="text-muted">Tinjau keabsahan bukti bayar sebelum status diperbarui</small>
+            </div>
+            <a href="verifikasi.html" class="btn btn-sm btn-navy">
+              Buka Semua Verifikasi <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-custom align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>Kode Billing</th>
+                  <th>Nama Usaha</th>
+                  <th>Masa Pajak</th>
+                  <th class="text-end">Nominal Pajak</th>
+                  <th>Metode Bayar</th>
+                  <th>Tanggal Setor</th>
+                  <th class="text-center">Aksi Cepat</th>
+                </tr>
+              </thead>
+              <tbody id="tabelMenungguDashboard">
+                <!-- Render dinamis via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </main>
+
+      <!-- Footer Admin -->
+      <footer class="footer-main px-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center small text-muted">
+          <span>SIP-UMKM &bull; Panel Petugas Pajak</span>
+          <span>Versi Demo Proyek Kuliah 2026</span>
+        </div>
+      </footer>
+
+    </div>
+
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Core Script SIP-UMKM -->
+  <script src="../js/app.js"></script>
+
+  <!-- Script Khusus Dashboard Admin -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const user = getCurrentUser();
+      if (!user || user.role !== 'admin') {
+        window.location.href = '../index.html';
+        return;
+      }
+
+      // Ambil data UMKM dan Transaksi
+      const listUmkm = JSON.parse(localStorage.getItem(STORAGE_KEYS.UMKM) || '[]');
+      const listTransaksi = JSON.parse(localStorage.getItem(STORAGE_KEYS.TRANSAKSI) || '[]');
+
+      // 1. Metrik Total UMKM
+      document.getElementById('statTotalUmkm').textContent = listUmkm.length;
+
+      // 2. Metrik Penerimaan Kas
+      const totalKas = listTransaksi
+        .filter(t => t.status === 'Terverifikasi')
+        .reduce((sum, item) => sum + (item.nominalPajak || 0), 0);
+      document.getElementById('statTotalPenerimaan').textContent = formatRupiah(totalKas);
+
+      // 3. Metrik Menunggu Verifikasi
+      const menungguList = listTransaksi.filter(t => t.status === 'Menunggu Verifikasi');
+      document.getElementById('statMenungguVerif').textContent = menungguList.length;
+      document.getElementById('badgeAntreanSidebar').textContent = menungguList.length;
+
+      // 4. Render tabel transaksi menunggu verifikasi
+      const tbody = document.getElementById('tabelMenungguDashboard');
+      tbody.innerHTML = '';
+
+      if (menungguList.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-success"><i class="bi bi-check-all fs-4 me-1"></i> Semua setoran pajak telah terverifikasi!</td></tr>`;
+      } else {
+        menungguList.slice(0, 5).forEach(trx => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><span class="font-pixel-sub text-primary fw-bold">${trx.kodeBilling}</span></td>
+            <td><strong>${trx.namaUsaha}</strong></td>
+            <td>${trx.bulan} ${trx.tahun}</td>
+            <td class="text-rupiah text-end text-success fw-bold">${formatRupiah(trx.nominalPajak)}</td>
+            <td><small class="text-muted">${trx.metodeBayar}</small></td>
+            <td><small>${trx.tanggalBayar}</small></td>
+            <td class="text-center">
+              <a href="verifikasi.html" class="btn btn-sm btn-yellow py-1 px-2 fw-semibold">
+                <i class="bi bi-patch-question me-1"></i> Periksa
+              </a>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      // 5. Inisialisasi Grafik Chart.js
+      renderCharts(listTransaksi, listUmkm);
+    });
+
+    function renderCharts(transaksi, umkm) {
+      // Data dummy tren bulanan
+      const bulanLabels = ['Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober'];
+      const dataPenerimaan = [850000, 920000, 1150000, 1340000, 1850000, 2150000];
+
+      // Bar Chart Tren Penerimaan
+      const ctxBar = document.getElementById('chartPenerimaanPajak').getContext('2d');
+      new Chart(ctxBar, {
+        type: 'bar',
+        data: {
+          labels: bulanLabels,
+          datasets: [{
+            label: 'Total Setoran Terverifikasi (Rp)',
+            data: dataPenerimaan,
+            backgroundColor: '#1FA37A',
+            borderColor: '#167D5D',
+            borderWidth: 1,
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  return 'Penerimaan: ' + formatRupiah(context.raw);
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: {
+                callback: function(value) {
+                  return 'Rp ' + (value / 1000).toLocaleString('id-ID') + ' rb';
+                }
+              }
+            }
+          }
+        }
+      });
+
+      // Doughnut Chart Kategori UMKM
+      const ctxPie = document.getElementById('chartKategoriUmkm').getContext('2d');
+      new Chart(ctxPie, {
+        type: 'doughnut',
+        data: {
+          labels: ['Kuliner', 'Kafe & Minuman', 'Fesyen', 'Jasa', 'Pangan'],
+          datasets: [{
+            data: [40, 25, 15, 10, 10],
+            backgroundColor: ['#12355B', '#1FA37A', '#F2B134', '#64748B', '#0B213A']
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom' }
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>

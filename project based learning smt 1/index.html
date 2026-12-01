@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIPO-UMKM | Sistem Informasi Pajak Online untuk UMKM</title>
+  
+  <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- Custom CSS (Plus Jakarta Sans & Pixel Fonts) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <div class="bg-primary text-white rounded p-2 d-flex align-items-center justify-content-center" style="width: 38px; height: 38px; background-color: var(--primary-navy) !important;">
+          <i class="bi bi-wallet2 fs-5"></i>
+        </div>
+        <div>
+          <span class="font-pixel fs-6 text-dark fw-bold d-block">SIP-UMKM</span>
+          <small class="text-muted d-block" style="font-size: 0.7rem; margin-top: -3px;">Pajak Usaha Jadi Gampang</small>
+        </div>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link px-3 fw-semibold" href="#kalkulator">Kalkulator Mini</a></li>
+          <li class="nav-item"><a class="nav-link px-3 fw-semibold" href="#cara-kerja">Cara Kerja</a></li>
+          <li class="nav-item"><a class="nav-link px-3 fw-semibold" href="#keunggulan">Keunggulan</a></li>
+          <li class="nav-item"><a class="nav-link px-3 fw-semibold" href="#tarif-info">Tarif Pajak</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <!-- Tombol Buka Modal Login Simulasi -->
+          <button type="button" class="btn btn-navy d-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#modalLogin">
+            <i class="bi bi-box-arrow-in-right"></i>
+            <span>Masuk Sistem</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= HERO SECTION DENGAN KALKULATOR MINI ================= -->
+  <section class="py-5" style="background: linear-gradient(180deg, #F5F7FA 0%, #FFFFFF 100%);">
+    <div class="container py-4">
+      <div class="row align-items-center g-5">
+        
+        <!-- Kolom Kiri: Headline & Intro -->
+        <div class="col-lg-6">
+          <div class="d-inline-flex align-items-center gap-2 mb-3">
+            <span class="badge-pixel badge-pixel-level">★ LEVEL UP USAHA ANDA</span>
+            <span class="badge-pixel badge-pixel-xp">+500 XP PAJAK TAAT</span>
+          </div>
+          <h1 class="display-5 fw-extrabold text-dark mb-3" style="line-height: 1.2;">
+            Hitung & Bayar Pajak UMKM Lebih <span style="color: var(--accent-teal);">Praktis</span>, Tanpa Cemas.
+          </h1>
+          <p class="lead text-muted mb-4">
+            Platform modern untuk pemilik usaha mikro, kecil, dan menengah menghitung PPh Final 0,5%, membayar kode billing secara instan, serta memantau riwayat kepatuhan pajak.
+          </p>
+
+          <div class="d-flex flex-wrap gap-3">
+            <button class="btn btn-teal btn-lg d-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#modalLogin">
+              <i class="bi bi-play-circle-fill"></i>
+              <span>Coba Demo Sekarang</span>
+            </button>
+            <a href="#kalkulator" class="btn btn-outline-dark btn-lg">
+              Hitung Pajak Saya
+            </a>
+          </div>
+
+          <!-- Feature Bullets Mini -->
+          <div class="row g-3 mt-4 pt-2 border-top">
+            <div class="col-sm-4 d-flex align-items-center gap-2">
+              <i class="bi bi-check-circle-fill text-success fs-5"></i>
+              <span class="small fw-semibold text-secondary">PP 55/2022 Resmi</span>
+            </div>
+            <div class="col-sm-4 d-flex align-items-center gap-2">
+              <i class="bi bi-check-circle-fill text-success fs-5"></i>
+              <span class="small fw-semibold text-secondary">QRIS & VA Bank</span>
+            </div>
+            <div class="col-sm-4 d-flex align-items-center gap-2">
+              <i class="bi bi-check-circle-fill text-success fs-5"></i>
+              <span class="small fw-semibold text-secondary">Bukti Otomatis</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Mini Kalkulator Pajak Interaktif -->
+        <div class="col-lg-6" id="kalkulator">
+          <div class="card-custom card-pixel-border p-4 bg-white">
+            <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+              <div>
+                <span class="badge-pixel" style="background-color: var(--accent-yellow); color: #000;">
+                  ⚡ MINI TAX CALCULATOR
+                </span>
+                <h5 class="fw-bold mb-0 mt-2 text-dark">Simulasi Pajak PPh Final</h5>
+              </div>
+              <span class="badge bg-light text-dark border px-2 py-1 small">PPh Final 0,5%</span>
+            </div>
+
+            <p class="text-muted small mb-3">
+              Masukkan omzet kotor bulanan usaha Anda untuk melihat estimasi pajak yang wajib disetor:
+            </p>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold small text-secondary">Omzet Bruto Bulanan (Rp)</label>
+              <div class="input-group input-group-lg">
+                <span class="input-group-text bg-light fw-bold">Rp</span>
+                <input type="text" id="heroOmzetInput" class="form-control fw-bold" placeholder="Contoh: 25.000.000" value="25.000.000">
+              </div>
+              <small class="text-muted">Ketik angka saja, format otomatis terpasang.</small>
+            </div>
+
+            <!-- Hasil Hitung Mini Card -->
+            <div class="p-3 rounded-3 mb-4" style="background-color: #F8FAFC; border: 1px dashed var(--border-color);">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="text-muted small">Dasar Pengenaan Pajak (DPP):</span>
+                <span id="heroDppText" class="fw-bold">Rp 25.000.000</span>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="text-muted small">Tarif PPh Final UMKM:</span>
+                <span id="heroTarifText" class="badge-pixel badge-pixel-sm bg-dark text-warning">0.5%</span>
+              </div>
+              <hr class="my-2">
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fw-bold text-dark">Pajak Terutang Bulan Ini:</span>
+                <span id="heroPajakHasil" class="fs-4 fw-extrabold text-success font-pixel-sub">Rp 125.000</span>
+              </div>
+            </div>
+
+            <div class="d-grid">
+              <button class="btn btn-yellow py-2 d-flex justify-content-center align-items-center gap-2" onclick="lanjutBayarDariHero()">
+                <span>Bayar Pajak Ini Sekarang</span>
+                <i class="bi bi-arrow-right-circle-fill fs-5"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3 LANGKAH CARA KERJA ================= -->
+  <section class="py-5" id="cara-kerja">
+    <div class="container py-4">
+      <div class="text-center mb-5">
+        <span class="badge-pixel bg-light text-dark border mb-2">✦ ALUR SEDERHANA ✦</span>
+        <h2 class="fw-bold text-dark">3 Langkah Tuntas Pajak Usaha Anda</h2>
+        <p class="text-muted mx-auto" style="max-width: 600px;">
+          Tidak ada lagi antrean panjang atau rumus membingungkan. Semua alur dirancang ramah bagi pelaku UMKM.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Langkah 1 -->
+        <div class="col-md-4">
+          <div class="card-custom h-100 p-4 text-center">
+            <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3 mx-auto" style="width: 70px; height: 70px; background-color: var(--accent-teal-light); color: var(--accent-teal);">
+              <i class="bi bi-calculator-fill fs-2"></i>
+            </div>
+            <div class="badge-pixel bg-dark text-white mb-2 mx-auto">LANGKAH 01</div>
+            <h5 class="fw-bold text-dark mt-2">1. Hitung Pajak</h5>
+            <p class="text-muted small mb-0">
+              Input omzet kotor bulanan Anda. Sistem otomatis mengalikan tarif PPh Final 0,5% sesuai regulasi terbaru.
+            </p>
+          </div>
+        </div>
+
+        <!-- Langkah 2 -->
+        <div class="col-md-4">
+          <div class="card-custom h-100 p-4 text-center">
+            <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3 mx-auto" style="width: 70px; height: 70px; background-color: var(--accent-yellow-light); color: var(--accent-yellow-dark);">
+              <i class="bi bi-qr-code-scan fs-2"></i>
+            </div>
+            <div class="badge-pixel bg-dark text-white mb-2 mx-auto">LANGKAH 02</div>
+            <h5 class="fw-bold text-dark mt-2">2. Bayar Mudah</h5>
+            <p class="text-muted small mb-0">
+              Dapatkan Kode Billing resmi dan bayar melalui Transfer Bank, QRIS, atau e-Wallet favorit Anda, lalu kirim bukti.
+            </p>
+          </div>
+        </div>
+
+        <!-- Langkah 3 -->
+        <div class="col-md-4">
+          <div class="card-custom h-100 p-4 text-center">
+            <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3 mx-auto" style="width: 70px; height: 70px; background-color: #EBF3FA; color: var(--primary-navy);">
+              <i class="bi bi-patch-check-fill fs-2"></i>
+            </div>
+            <div class="badge-pixel bg-dark text-white mb-2 mx-auto">LANGKAH 03</div>
+            <h5 class="fw-bold text-dark mt-2">3. Pantau & Arsipkan</h5>
+            <p class="text-muted small mb-0">
+              Pantau status verifikasi petugas pajak secara transparan dan unduh Bukti Penerimaan Negara (BPN) kapan pun.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KEUNGGULAN SECTION ================= -->
+  <section class="py-5 bg-white border-top border-bottom" id="keunggulan">
+    <div class="container py-4">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <span class="badge-pixel badge-pixel-level mb-2">★ KEUNGGULAN SISTEM</span>
+          <h2 class="fw-bold text-dark mb-4">Mengapa SIP-UMKM Cocok untuk Pelaku Usaha?</h2>
+          
+          <div class="d-flex gap-3 mb-4">
+            <div class="fs-3 text-success"><i class="bi bi-shield-check"></i></div>
+            <div>
+              <h6 class="fw-bold mb-1">Perhitungan Sesuai Aturan PP 55 Tahun 2022</h6>
+              <p class="text-muted small mb-0">Tarif 0,5% PPh Final terkonfigurasi dinamis sesuai kebijakan perpajakan nasional terkini.</p>
+            </div>
+          </div>
+
+          <div class="d-flex gap-3 mb-4">
+            <div class="fs-3 text-warning"><i class="bi bi-controller"></i></div>
+            <div>
+              <h6 class="fw-bold mb-1">Gamifikasi Kepatuhan Pajak (XP & Level)</h6>
+              <p class="text-muted small mb-0">Setiap pembayaran tepat waktu meningkatkan rank kepatuhan usaha Anda dari Pejuang Usaha hingga Sultan UMKM!</p>
+            </div>
+          </div>
+
+          <div class="d-flex gap-3">
+            <div class="fs-3 text-primary"><i class="bi bi-file-earmark-pdf"></i></div>
+            <div>
+              <h6 class="fw-bold mb-1">Bukti Penerimaan Resmi Siap Cetak</h6>
+              <p class="text-muted small mb-0">Semua riwayat pembayaran tersimpan rapi dan dapat dicetak sebagai bukti kepatuhan fiskal.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="alert-gamified p-4">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div>
+                <span class="badge-pixel badge-pixel-level">RANK: JAWARA PAJAK ★</span>
+                <h4 class="fw-bold text-white mt-2 mb-0">Warung Bu Sari</h4>
+                <small class="text-light opacity-75">NPWP: 31.456.789.0-412.000</small>
+              </div>
+              <span class="badge-pixel badge-pixel-xp">1,450 XP</span>
+            </div>
+            
+            <p class="small text-light mb-3">
+              "Semenjak pakai SIP-UMKM, saya tidak pernah telat bayar PPh Final tanggal 15 lagi. Tinggal scan QRIS, selesai!"
+            </p>
+            
+            <div class="progress" style="height: 10px; background-color: rgba(255,255,255,0.2);">
+              <div class="progress-bar bg-warning" role="progressbar" style="width: 85%;" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+            <div class="d-flex justify-content-between text-white-50 small mt-1">
+              <span>Level Progress</span>
+              <span>85% Menuju Sultan UMKM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer-main">
+    <div class="container text-center">
+      <div class="d-inline-flex align-items-center gap-2 mb-2">
+        <span class="font-pixel fs-6 text-dark fw-bold">SIP-UMKM</span>
+        <span class="badge-pixel badge-pixel-sm bg-dark text-warning">v2.0 PROYEK KULIAH</span>
+      </div>
+      <p class="text-muted small mb-1">
+        Sistem Informasi Pajak Online untuk Usaha Mikro, Kecil, dan Menengah.
+      </p>
+      <p class="text-muted small mb-0">
+        Dibuat untuk Tugas Proyek Rekayasa Perangkat Lunak / Pemrograman Web &bull; Front-End Vanilla JS & Bootstrap 5
+      </p>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL LOGIN SIMULASI ================= -->
+  <div class="modal fade" id="modalLogin" tabindex="-1" aria-labelledby="modalLoginLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg" style="border-radius: 14px;">
+        <div class="modal-header border-bottom-0 pb-0">
+          <div>
+            <span class="badge-pixel badge-pixel-level mb-1">✦ PILIH MODE MASUK ✦</span>
+            <h5 class="modal-title fw-bold text-dark" id="modalLoginLabel">Simulasi Akses Sistem</h5>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        
+        <div class="modal-body py-4">
+          <p class="text-muted small mb-4">
+            Pilih peran simulasi untuk mencoba sistem tanpa perlu registrasi atau login rumit:
+          </p>
+
+          <div class="d-grid gap-3">
+            
+            <!-- Opsi 1: Masuk sebagai Wajib Pajak User (Warung Bu Sari) -->
+            <button type="button" class="btn btn-outline-dark text-start p-3 border-2 d-flex align-items-center justify-content-between hover-card" onclick="loginSebagaiUser('UMKM-001')">
+              <div class="d-flex align-items-center gap-3">
+                <div class="p-3 rounded-circle bg-light text-primary fs-4">
+                  <i class="bi bi-shop"></i>
+                </div>
+                <div>
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="fw-bold text-dark">Wajib Pajak UMKM</span>
+                    <span class="badge bg-success-subtle text-success small">User</span>
+                  </div>
+                  <div class="small text-muted">Contoh: Warung Bu Sari (Kuliner)</div>
+                  <div class="small text-primary fw-semibold mt-1">
+                    <i class="bi bi-arrow-right-short"></i> Masuk ke Dashboard Wajib Pajak
+                  </div>
+                </div>
+              </div>
+              <i class="bi bi-chevron-right text-muted"></i>
+            </button>
+
+            <!-- Opsi 2: Masuk sebagai Kopi Senja (UMKM Lain) -->
+            <button type="button" class="btn btn-outline-dark text-start p-3 border-2 d-flex align-items-center justify-content-between hover-card" onclick="loginSebagaiUser('UMKM-002')">
+              <div class="d-flex align-items-center gap-3">
+                <div class="p-3 rounded-circle bg-light text-warning fs-4">
+                  <i class="bi bi-cup-hot-fill"></i>
+                </div>
+                <div>
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="fw-bold text-dark">Wajib Pajak Alternatif</span>
+                    <span class="badge bg-warning-subtle text-warning-emphasis small">User</span>
+                  </div>
+                  <div class="small text-muted">Contoh: Kopi Senja (Kafe & Minuman)</div>
+                  <div class="small text-primary fw-semibold mt-1">
+                    <i class="bi bi-arrow-right-short"></i> Masuk sebagai Kopi Senja
+                  </div>
+                </div>
+              </div>
+              <i class="bi bi-chevron-right text-muted"></i>
+            </button>
+
+            <!-- Opsi 3: Masuk sebagai Petugas Admin Pajak -->
+            <button type="button" class="btn btn-outline-dark text-start p-3 border-2 d-flex align-items-center justify-content-between hover-card" onclick="loginSebagaiAdmin()">
+              <div class="d-flex align-items-center gap-3">
+                <div class="p-3 rounded-circle text-white fs-4" style="background-color: var(--primary-navy);">
+                  <i class="bi bi-shield-lock-fill"></i>
+                </div>
+                <div>
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="fw-bold text-dark">Petugas Admin Pajak</span>
+                    <span class="badge bg-primary-subtle text-primary small">Admin</span>
+                  </div>
+                  <div class="small text-muted">Akses Verifikasi, Master UMKM & Laporan</div>
+                  <div class="small text-primary fw-semibold mt-1">
+                    <i class="bi bi-arrow-right-short"></i> Masuk ke Panel Administrator
+                  </div>
+                </div>
+              </div>
+              <i class="bi bi-chevron-right text-muted"></i>
+            </button>
+
+          </div>
+        </div>
+
+        <div class="modal-footer border-top-0 bg-light rounded-bottom-4 py-2 px-3 text-center d-block">
+          <small class="text-muted">Data tersimpan di penyimpanan lokal browser Anda (localStorage).</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Core Script SIP-UMKM -->
+  <script src="js/app.js"></script>
+
+  <!-- Script Khusus Halaman Landing Page -->
+  <script>
+    // Referensi elemen input kalkulator mini hero
+    const heroOmzetInput = document.getElementById('heroOmzetInput');
+    const heroDppText = document.getElementById('heroDppText');
+    const heroPajakHasil = document.getElementById('heroPajakHasil');
+    const heroTarifText = document.getElementById('heroTarifText');
+
+    // Tarif aktif saat ini
+    const tarifPersen = getActiveTarif();
+    heroTarifText.textContent = `${tarifPersen}%`;
+
+    // Event listener input omzet
+    heroOmzetInput.addEventListener('input', function(e) {
+      let rawVal = parseRupiah(this.value);
+      this.value = rawVal.toLocaleString('id-ID');
+      hitungPajakMini(rawVal);
+    });
+
+    function hitungPajakMini(omzet) {
+      const dpp = omzet;
+      const pajak = Math.round(dpp * (tarifPersen / 100));
+      heroDppText.textContent = formatRupiah(dpp);
+      heroPajakHasil.textContent = formatRupiah(pajak);
+    }
+
+    // Tombol Lanjut Bayar dari Hero: simpan omzet ke sessionStorage lalu buka modal login
+    function lanjutBayarDariHero() {
+      const omzet = parseRupiah(heroOmzetInput.value);
+      sessionStorage.setItem('sip_draft_omzet', omzet);
+      
+      const modal = new bootstrap.Modal(document.getElementById('modalLogin'));
+      modal.show();
+    }
+
+    // Login sebagai User tertentu
+    function loginSebagaiUser(umkmId) {
+      const umkmList = JSON.parse(localStorage.getItem(STORAGE_KEYS.UMKM) || '[]');
+      const userObj = umkmList.find(u => u.id === umkmId) || umkmList[0];
+      
+      const sessionUser = {
+        role: 'user',
+        umkmId: userObj.id,
+        namaUsaha: userObj.namaUsaha,
+        pemilik: userObj.pemilik,
+        npwp: userObj.npwp,
+        levelPajak: userObj.levelPajak || 'Jawara Pajak ★',
+        xp: userObj.xp || 1450
+      };
+      
+      setCurrentUser(sessionUser);
+      
+      // Jika sebelumnya ada omzet dari kalkulator mini hero, redirect ke bayar-pajak.html, selain itu ke dashboard
+      if (sessionStorage.getItem('sip_draft_omzet')) {
+        window.location.href = 'user/hitung-pajak.html';
+      } else {
+        window.location.href = 'user/dashboard.html';
+      }
+    }
+
+    // Login sebagai Admin
+    function loginSebagaiAdmin() {
+      const sessionAdmin = {
+        role: 'admin',
+        nama: 'Administrator Pajak Pratama',
+        nip: '198905202015021003'
+      };
+      
+      setCurrentUser(sessionAdmin);
+      window.location.href = 'admin/dashboard.html';
+    }
+  </script>
+</body>
+</html>

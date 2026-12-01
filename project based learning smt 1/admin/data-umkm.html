@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manajemen Data UMKM | SIPO-UMKM</title>
+  
+  <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- Custom CSS (Plus Jakarta Sans & Pixel Fonts) -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <div class="admin-wrapper">
+    
+    <!-- ================= SIDEBAR DESKTOP ================= -->
+    <aside class="admin-sidebar d-none d-lg-flex">
+      <a href="dashboard.html" class="sidebar-brand">
+        <div class="bg-warning text-dark rounded p-2 d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;">
+          <i class="bi bi-shield-lock-fill fs-5"></i>
+        </div>
+        <div>
+          <span class="font-pixel fs-6 text-white fw-bold d-block">SIP-UMKM</span>
+          <small class="badge-pixel badge-pixel-sm bg-warning text-dark">PANEL ADMIN</small>
+        </div>
+      </a>
+
+      <ul class="sidebar-menu">
+        <li class="menu-item"><a href="dashboard.html" class="menu-link"><i class="bi bi-speedometer2"></i> <span>Dashboard</span></a></li>
+        <li class="menu-item"><a href="data-umkm.html" class="menu-link active"><i class="bi bi-buildings"></i> <span>Data UMKM</span></a></li>
+        <li class="menu-item"><a href="verifikasi.html" class="menu-link"><i class="bi bi-patch-check"></i> <span>Verifikasi Bayar</span></a></li>
+        <li class="menu-item"><a href="laporan.html" class="menu-link"><i class="bi bi-file-earmark-bar-graph"></i> <span>Laporan Rekap</span></a></li>
+        <li class="menu-item"><a href="tarif-pajak.html" class="menu-link"><i class="bi bi-percent"></i> <span>Tarif Pajak</span></a></li>
+      </ul>
+
+      <div class="p-3 border-top border-secondary-subtle">
+        <a href="../index.html" class="btn btn-sm btn-outline-light w-100 mb-2">Halaman Depan</a>
+        <button class="btn btn-sm btn-danger w-100" onclick="logout()">Keluar</button>
+      </div>
+    </aside>
+
+    <!-- ================= OFFCANVAS SIDEBAR (MOBILE) ================= -->
+    <div class="offcanvas offcanvas-start bg-navy text-white" tabindex="-1" id="offcanvasAdminSidebar" style="background-color: var(--primary-navy); width: 280px;">
+      <div class="offcanvas-header border-bottom border-secondary">
+        <div class="d-flex align-items-center gap-2">
+          <span class="font-pixel fs-6 text-white fw-bold">SIP-UMKM</span>
+          <span class="badge-pixel badge-pixel-sm bg-warning text-dark">ADMIN</span>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+      </div>
+      <div class="offcanvas-body p-0 d-flex flex-column">
+        <ul class="sidebar-menu">
+          <li class="menu-item"><a href="dashboard.html" class="menu-link"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+          <li class="menu-item"><a href="data-umkm.html" class="menu-link active"><i class="bi bi-buildings"></i> Data UMKM</a></li>
+          <li class="menu-item"><a href="verifikasi.html" class="menu-link"><i class="bi bi-patch-check"></i> Verifikasi Bayar</a></li>
+          <li class="menu-item"><a href="laporan.html" class="menu-link"><i class="bi bi-file-earmark-bar-graph"></i> Laporan Rekap</a></li>
+          <li class="menu-item"><a href="tarif-pajak.html" class="menu-link"><i class="bi bi-percent"></i> Tarif Pajak</a></li>
+        </ul>
+        <div class="p-3 mt-auto border-top border-secondary">
+          <a href="../index.html" class="btn btn-sm btn-outline-light w-100 mb-2">Halaman Depan</a>
+          <button class="btn btn-sm btn-danger w-100" onclick="logout()">Keluar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= KONTEN UTAMA ================= -->
+    <div class="admin-main">
+      
+      <!-- Topbar Header -->
+      <header class="admin-topbar">
+        <div class="d-flex align-items-center gap-3">
+          <button class="btn btn-outline-secondary d-lg-none py-1 px-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasAdminSidebar">
+            <i class="bi bi-list fs-5"></i>
+          </button>
+          <div>
+            <h5 class="fw-bold mb-0 text-dark">Manajemen Data Wajib Pajak UMKM</h5>
+            <small class="text-muted">Master database pelaku usaha mikro, kecil, dan menengah</small>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="btn btn-teal d-flex align-items-center gap-2" onclick="bukaModalTambah()">
+            <i class="bi bi-plus-circle-fill"></i>
+            <span>Tambah UMKM</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Isi Halaman Data UMKM -->
+      <main class="admin-content">
+        
+        <!-- Filter, Pencarian, & Info -->
+        <div class="card-custom p-3 bg-white mb-4">
+          <div class="row g-3 align-items-center">
+            <div class="col-md-6">
+              <div class="input-group">
+                <span class="input-group-text bg-light"><i class="bi bi-search"></i></span>
+                <input type="text" id="inputSearchUmkm" class="form-control" placeholder="Cari nama usaha, pemilik, NPWP, atau kota..." oninput="renderTableUmkm(1)">
+              </div>
+            </div>
+            <div class="col-md-3">
+              <select id="filterKategori" class="form-select" onchange="renderTableUmkm(1)">
+                <option value="Semua">Semua Kategori</option>
+                <option value="Kuliner">Kuliner</option>
+                <option value="Kafe & Minuman">Kafe & Minuman</option>
+                <option value="Fesyen & Kriya">Fesyen & Kriya</option>
+                <option value="Jasa">Jasa</option>
+                <option value="Agrobisnis & Pangan">Agrobisnis & Pangan</option>
+              </select>
+            </div>
+            <div class="col-md-3 text-md-end text-muted small">
+              Total: <strong id="totalUmkmDisplay">0</strong> Wajib Pajak
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabel Data Master UMKM -->
+        <div class="card-custom bg-white overflow-hidden mb-3">
+          <div class="table-responsive">
+            <table class="table table-custom align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>NPWP</th>
+                  <th>Nama Usaha</th>
+                  <th>Pemilik</th>
+                  <th>Kategori</th>
+                  <th>Kota</th>
+                  <th class="text-end">Omzet Rata-rata</th>
+                  <th>Status</th>
+                  <th class="text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyUmkm">
+                <!-- Render dinamis via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Paginasi Bootstrap -->
+        <nav class="d-flex justify-content-between align-items-center mt-3">
+          <small class="text-muted" id="paginationInfo">Menampilkan data</small>
+          <ul class="pagination pagination-sm mb-0" id="paginationControls">
+            <!-- Paginasi dinamis -->
+          </ul>
+        </nav>
+
+      </main>
+
+      <!-- Footer Admin -->
+      <footer class="footer-main px-4">
+        <small class="text-muted">SIP-UMKM &copy; 2026 &bull; Panel Petugas Pajak</small>
+      </footer>
+
+    </div>
+
+  </div>
+
+  <!-- ================= MODAL TAMBAH / EDIT UMKM ================= -->
+  <div class="modal fade" id="modalFormUmkm" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow-lg" style="border-radius: 14px;">
+        <div class="modal-header border-bottom pb-3">
+          <div>
+            <span class="badge-pixel badge-pixel-level mb-1" id="modalUmkmBadge">✦ MASTER DATA ✦</span>
+            <h5 class="modal-title fw-bold text-dark" id="modalUmkmTitle">Tambah UMKM Baru</h5>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        
+        <form id="formUmkm" onsubmit="event.preventDefault(); simpanDataUmkm();">
+          <div class="modal-body py-4">
+            <input type="hidden" id="editUmkmId" value="">
+
+            <div class="row g-3">
+              
+              <!-- NPWP -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small text-secondary">Nomor Pokok Wajib Pajak (NPWP)</label>
+                <input type="text" id="umkmNpwp" class="form-control" placeholder="Contoh: 31.456.789.0-412.000" required>
+              </div>
+
+              <!-- Nama Usaha -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small text-secondary">Nama Usaha / Merek</label>
+                <input type="text" id="umkmNamaUsaha" class="form-control" placeholder="Contoh: Warung Bu Sari" required>
+              </div>
+
+              <!-- Nama Pemilik -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small text-secondary">Nama Pemilik / Penanggung Jawab</label>
+                <input type="text" id="umkmPemilik" class="form-control" placeholder="Contoh: Sari Wulandari" required>
+              </div>
+
+              <!-- Kategori Usaha -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small text-secondary">Kategori Bidang Usaha</label>
+                <select id="umkmKategori" class="form-select" required>
+                  <option value="Kuliner">Kuliner</option>
+                  <option value="Kafe & Minuman">Kafe & Minuman</option>
+                  <option value="Fesyen & Kriya">Fesyen & Kriya</option>
+                  <option value="Jasa">Jasa</option>
+                  <option value="Agrobisnis & Pangan">Agrobisnis & Pangan</option>
+                </select>
+              </div>
+
+              <!-- No Telepon -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small text-secondary">No. Telepon / WhatsApp</label>
+                <input type="text" id="umkmTelepon" class="form-control" placeholder="Contoh: 081234567890" required>
+              </div>
+
+              <!-- Kota -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small text-secondary">Kota / Kabupaten</label>
+                <input type="text" id="umkmKota" class="form-control" placeholder="Contoh: Jakarta Selatan" required>
+              </div>
+
+              <!-- Alamat Lengkap -->
+              <div class="col-12">
+                <label class="form-label fw-semibold small text-secondary">Alamat Usaha</label>
+                <input type="text" id="umkmAlamat" class="form-control" placeholder="Contoh: Jl. Fatmawati Raya No. 12" required>
+              </div>
+
+              <!-- Estimasi Omzet Rata-rata Bulanan -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small text-secondary">Estimasi Omzet Bulanan (Rp)</label>
+                <div class="input-group">
+                  <span class="input-group-text">Rp</span>
+                  <input type="text" id="umkmOmzet" class="form-control fw-bold" placeholder="25.000.000" required>
+                </div>
+              </div>
+
+              <!-- Status Keaktifan -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small text-secondary">Status Keaktifan WP</label>
+                <select id="umkmStatus" class="form-select" required>
+                  <option value="Aktif">Aktif</option>
+                  <option value="Nonaktif">Nonaktif</option>
+                </select>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="modal-footer border-top">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-teal px-4 fw-bold">Simpan Data</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL KONFIRMASI HAPUS ================= -->
+  <div class="modal fade" id="modalHapusUmkm" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header border-bottom-0 pb-0">
+          <h5 class="modal-title fw-bold text-danger">Hapus Data UMKM</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body py-3">
+          <p class="text-dark mb-2">
+            Apakah Anda yakin ingin menghapus data UMKM <strong id="hapusNamaDisplay">-</strong>?
+          </p>
+          <div class="alert alert-warning py-2 small mb-0">
+            <i class="bi bi-exclamation-triangle-fill me-1"></i> Tindakan ini tidak dapat dibatalkan di sesi ini.
+          </div>
+        </div>
+        <div class="modal-footer border-top-0 pt-0">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+          <button type="button" class="btn btn-danger fw-bold" onclick="eksekusiHapusUmkm()">Hapus Data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Core Script SIP-UMKM -->
+  <script src="../js/app.js"></script>
+
+  <!-- Script Manajemen Data UMKM -->
+  <script>
+    let listMasterUmkm = [];
+    let currentPage = 1;
+    const itemsPerPage = 5;
+    let selectedHapusId = null;
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const user = getCurrentUser();
+      if (!user || user.role !== 'admin') {
+        window.location.href = '../index.html';
+        return;
+      }
+
+      // Auto format rupiah input omzet pada form modal
+      const umkmOmzetInput = document.getElementById('umkmOmzet');
+      umkmOmzetInput.addEventListener('input', function() {
+        const val = parseRupiah(this.value);
+        this.value = val.toLocaleString('id-ID');
+      });
+
+      renderTableUmkm(1);
+    });
+
+    function getUmkmData() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.UMKM) || '[]');
+    }
+
+    function setUmkmData(data) {
+      localStorage.setItem(STORAGE_KEYS.UMKM, JSON.stringify(data));
+    }
+
+    function renderTableUmkm(page = 1) {
+      currentPage = page;
+      listMasterUmkm = getUmkmData();
+
+      const keyword = document.getElementById('inputSearchUmkm').value.toLowerCase().trim();
+      const kategori = document.getElementById('filterKategori').value;
+
+      // Filter pencarian & kategori
+      const filtered = listMasterUmkm.filter(u => {
+        const matchKeyword = (
+          u.namaUsaha.toLowerCase().includes(keyword) ||
+          u.pemilik.toLowerCase().includes(keyword) ||
+          u.npwp.toLowerCase().includes(keyword) ||
+          u.kota.toLowerCase().includes(keyword)
+        );
+        const matchKategori = (kategori === 'Semua') || (u.kategori === kategori);
+        return matchKeyword && matchKategori;
+      });
+
+      document.getElementById('totalUmkmDisplay').textContent = filtered.length;
+
+      // Paginasi
+      const totalPages = Math.ceil(filtered.length / itemsPerPage) || 1;
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const startIndex = (currentPage - 1) * itemsPerPage;
+      const paginatedItems = filtered.slice(startIndex, startIndex + itemsPerPage);
+
+      const tbody = document.getElementById('tbodyUmkm');
+      tbody.innerHTML = '';
+
+      if (paginatedItems.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="text-center py-5 text-muted">Tidak ada data UMKM yang cocok.</td></tr>`;
+      } else {
+        paginatedItems.forEach(u => {
+          const statusBadge = u.status === 'Aktif' 
+            ? `<span class="badge bg-success-subtle text-success">Aktif</span>`
+            : `<span class="badge bg-secondary">Nonaktif</span>`;
+
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><span class="font-monospace small text-primary fw-bold">${u.npwp}</span></td>
+            <td><strong>${u.namaUsaha}</strong></td>
+            <td>${u.pemilik}</td>
+            <td><span class="badge bg-light text-dark border">${u.kategori}</span></td>
+            <td>${u.kota}</td>
+            <td class="text-rupiah text-end">${formatRupiah(u.omzetRataRata)}</td>
+            <td>${statusBadge}</td>
+            <td class="text-center text-nowrap">
+              <button class="btn btn-sm btn-outline-primary py-1 px-2 me-1" onclick="bukaModalEdit('${u.id}')" title="Edit UMKM">
+                <i class="bi bi-pencil-fill"></i>
+              </button>
+              <button class="btn btn-sm btn-outline-danger py-1 px-2" onclick="konfirmasiHapus('${u.id}', '${u.namaUsaha}')" title="Hapus UMKM">
+                <i class="bi bi-trash-fill"></i>
+              </button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      // Render info paginasi
+      const countStart = filtered.length === 0 ? 0 : startIndex + 1;
+      const countEnd = Math.min(startIndex + itemsPerPage, filtered.length);
+      document.getElementById('paginationInfo').textContent = `Menampilkan ${countStart} - ${countEnd} dari ${filtered.length} UMKM`;
+
+      // Render tombol paginasi
+      renderPaginationButtons(totalPages);
+    }
+
+    function renderPaginationButtons(totalPages) {
+      const navUl = document.getElementById('paginationControls');
+      navUl.innerHTML = '';
+
+      if (totalPages <= 1) return;
+
+      // Tombol Previous
+      const prevLi = document.createElement('li');
+      prevLi.className = `page-item ${currentPage === 1 ? 'disabled' : ''}`;
+      prevLi.innerHTML = `<button class="page-link" onclick="renderTableUmkm(${currentPage - 1})">&laquo;</button>`;
+      navUl.appendChild(prevLi);
+
+      for (let i = 1; i <= totalPages; i++) {
+        const li = document.createElement('li');
+        li.className = `page-item ${currentPage === i ? 'active' : ''}`;
+        li.innerHTML = `<button class="page-link" onclick="renderTableUmkm(${i})">${i}</button>`;
+        navUl.appendChild(li);
+      }
+
+      // Tombol Next
+      const nextLi = document.createElement('li');
+      nextLi.className = `page-item ${currentPage === totalPages ? 'disabled' : ''}`;
+      nextLi.innerHTML = `<button class="page-link" onclick="renderTableUmkm(${currentPage + 1})">&raquo;</button>`;
+      navUl.appendChild(nextLi);
+    }
+
+    function bukaModalTambah() {
+      document.getElementById('editUmkmId').value = '';
+      document.getElementById('modalUmkmTitle').textContent = 'Tambah Wajib Pajak UMKM Baru';
+      document.getElementById('modalUmkmBadge').textContent = '✦ ENTRY BARU ✦';
+      
+      document.getElementById('umkmNpwp').value = '';
+      document.getElementById('umkmNamaUsaha').value = '';
+      document.getElementById('umkmPemilik').value = '';
+      document.getElementById('umkmKategori').value = 'Kuliner';
+      document.getElementById('umkmTelepon').value = '';
+      document.getElementById('umkmKota').value = '';
+      document.getElementById('umkmAlamat').value = '';
+      document.getElementById('umkmOmzet').value = '20.000.000';
+      document.getElementById('umkmStatus').value = 'Aktif';
+
+      const modal = new bootstrap.Modal(document.getElementById('modalFormUmkm'));
+      modal.show();
+    }
+
+    function bukaModalEdit(id) {
+      const umkm = listMasterUmkm.find(u => u.id === id);
+      if (!umkm) return;
+
+      document.getElementById('editUmkmId').value = umkm.id;
+      document.getElementById('modalUmkmTitle').textContent = 'Ubah Data UMKM: ' + umkm.namaUsaha;
+      document.getElementById('modalUmkmBadge').textContent = '✦ EDIT MASTER ✦';
+
+      document.getElementById('umkmNpwp').value = umkm.npwp;
+      document.getElementById('umkmNamaUsaha').value = umkm.namaUsaha;
+      document.getElementById('umkmPemilik').value = umkm.pemilik;
+      document.getElementById('umkmKategori').value = umkm.kategori || 'Kuliner';
+      document.getElementById('umkmTelepon').value = umkm.telepon;
+      document.getElementById('umkmKota').value = umkm.kota;
+      document.getElementById('umkmAlamat').value = umkm.alamat;
+      document.getElementById('umkmOmzet').value = (umkm.omzetRataRata || 0).toLocaleString('id-ID');
+      document.getElementById('umkmStatus').value = umkm.status;
+
+      const modal = new bootstrap.Modal(document.getElementById('modalFormUmkm'));
+      modal.show();
+    }
+
+    function simpanDataUmkm() {
+      const editId = document.getElementById('editUmkmId').value;
+      const data = getUmkmData();
+
+      const npwp = document.getElementById('umkmNpwp').value.trim();
+      const namaUsaha = document.getElementById('umkmNamaUsaha').value.trim();
+      const pemilik = document.getElementById('umkmPemilik').value.trim();
+      const kategori = document.getElementById('umkmKategori').value;
+      const telepon = document.getElementById('umkmTelepon').value.trim();
+      const kota = document.getElementById('umkmKota').value.trim();
+      const alamat = document.getElementById('umkmAlamat').value.trim();
+      const omzet = parseRupiah(document.getElementById('umkmOmzet').value);
+      const status = document.getElementById('umkmStatus').value;
+
+      if (editId) {
+        // Mode Update
+        const index = data.findIndex(u => u.id === editId);
+        if (index !== -1) {
+          data[index] = {
+            ...data[index],
+            npwp, namaUsaha, pemilik, kategori, telepon, kota, alamat,
+            omzetRataRata: omzet, status
+          };
+        }
+      } else {
+        // Mode Insert
+        const newId = 'UMKM-' + (data.length + 1).toString().padStart(3, '0');
+        data.push({
+          id: newId,
+          npwp, namaUsaha, pemilik, kategori, telepon, kota, alamat,
+          omzetRataRata: omzet, status,
+          levelPajak: 'Wajib Pajak Baru',
+          xp: 100
+        });
+      }
+
+      setUmkmData(data);
+
+      const modalEl = document.getElementById('modalFormUmkm');
+      const modal = bootstrap.Modal.getInstance(modalEl);
+      if (modal) modal.hide();
+
+      renderTableUmkm(currentPage);
+    }
+
+    function konfirmasiHapus(id, nama) {
+      selectedHapusId = id;
+      document.getElementById('hapusNamaDisplay').textContent = nama;
+      const modal = new bootstrap.Modal(document.getElementById('modalHapusUmkm'));
+      modal.show();
+    }
+
+    function eksekusiHapusUmkm() {
+      if (!selectedHapusId) return;
+
+      let data = getUmkmData();
+      data = data.filter(u => u.id !== selectedHapusId);
+      setUmkmData(data);
+
+      const modalEl = document.getElementById('modalHapusUmkm');
+      const modal = bootstrap.Modal.getInstance(modalEl);
+      if (modal) modal.hide();
+
+      renderTableUmkm(currentPage);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,482 @@
+/* ==========================================================================
+   SISTEM INFORMASI PAJAK ONLINE UNTUK UMKM (SIP-UMKM)
+   Kombinasi Modern Clean UI (Plus Jakarta Sans) & Retro Pixel Game Font
+   ========================================================================== */
+
+/* Import Google Fonts: Plus Jakarta Sans & Pixel Fonts (Press Start 2P + Silkscreen) */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap');
+
+:root {
+  /* Palet Warna Wajib */
+  --primary-navy: #12355B;
+  --primary-navy-dark: #0B213A;
+  --primary-navy-light: #1D4E83;
+  --accent-teal: #1FA37A;
+  --accent-teal-dark: #167D5D;
+  --accent-teal-light: #E8F7F2;
+  --accent-yellow: #F2B134;
+  --accent-yellow-dark: #D4961D;
+  --accent-yellow-light: #FEF7EA;
+  --bg-light: #F5F7FA;
+  --text-dark: #1C2430;
+  --text-muted: #64748B;
+  --border-color: #E2E8F0;
+  --card-bg: #FFFFFF;
+  --danger-color: #E63946;
+  --danger-light: #FDECEC;
+
+  /* Font Family */
+  --font-base: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-pixel-sub: 'Silkscreen', cursive, monospace;
+}
+
+/* Base Styling */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-base);
+  color: var(--text-dark);
+  background-color: var(--bg-light);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Typography Utility */
+.font-pixel {
+  font-family: var(--font-pixel) !important;
+  letter-spacing: -0.5px;
+}
+
+.font-pixel-sub {
+  font-family: var(--font-pixel-sub) !important;
+  letter-spacing: 0.5px;
+}
+
+/* Gamified Pixel Badges & Retro Accents */
+.badge-pixel {
+  font-family: var(--font-pixel-sub);
+  font-size: 0.72rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.15);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.badge-pixel-sm {
+  font-family: var(--font-pixel);
+  font-size: 0.55rem;
+  padding: 0.25rem 0.45rem;
+  border-radius: 3px;
+  line-height: 1.2;
+}
+
+.badge-pixel-level {
+  background-color: var(--primary-navy);
+  color: var(--accent-yellow);
+  border: 1px solid var(--accent-yellow);
+}
+
+.badge-pixel-xp {
+  background-color: var(--accent-teal);
+  color: #ffffff;
+  border: 1px solid #ffffff;
+}
+
+/* Status Badges Konsisten */
+.badge-status {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.badge-status.menunggu {
+  background-color: var(--accent-yellow-light);
+  color: var(--accent-yellow-dark);
+  border: 1px solid var(--accent-yellow);
+}
+
+.badge-status.terverifikasi {
+  background-color: var(--accent-teal-light);
+  color: var(--accent-teal-dark);
+  border: 1px solid var(--accent-teal);
+}
+
+.badge-status.ditolak {
+  background-color: var(--danger-light);
+  color: var(--danger-color);
+  border: 1px solid var(--danger-color);
+}
+
+/* Tombol Kustom */
+.btn-navy {
+  background-color: var(--primary-navy);
+  color: #ffffff;
+  border: 2px solid var(--primary-navy);
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 0.6rem 1.2rem;
+  transition: all 0.2s ease;
+}
+
+.btn-navy:hover, .btn-navy:focus {
+  background-color: var(--primary-navy-dark);
+  border-color: var(--primary-navy-dark);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(18, 53, 91, 0.25);
+}
+
+.btn-teal {
+  background-color: var(--accent-teal);
+  color: #ffffff;
+  border: 2px solid var(--accent-teal);
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 0.6rem 1.2rem;
+  transition: all 0.2s ease;
+}
+
+.btn-teal:hover, .btn-teal:focus {
+  background-color: var(--accent-teal-dark);
+  border-color: var(--accent-teal-dark);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(31, 163, 122, 0.3);
+}
+
+.btn-yellow {
+  background-color: var(--accent-yellow);
+  color: var(--text-dark);
+  border: 2px solid var(--accent-yellow);
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 0.6rem 1.2rem;
+  transition: all 0.2s ease;
+}
+
+.btn-yellow:hover, .btn-yellow:focus {
+  background-color: var(--accent-yellow-dark);
+  border-color: var(--accent-yellow-dark);
+  color: var(--text-dark);
+  transform: translateY(-1px);
+}
+
+.btn-pixel {
+  font-family: var(--font-pixel-sub);
+  letter-spacing: 0.5px;
+  box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+  font-weight: 700;
+  padding: 0.55rem 1rem;
+}
+
+.btn-pixel:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px rgba(0, 0, 0, 0.2);
+}
+
+/* Card Modern Bersih */
+.card-custom {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(28, 36, 48, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-custom:hover {
+  box-shadow: 0 6px 18px rgba(28, 36, 48, 0.08);
+}
+
+.card-pixel-border {
+  border: 2px solid var(--primary-navy);
+  box-shadow: 4px 4px 0px var(--accent-yellow);
+  border-radius: 10px;
+}
+
+/* Navbar Wajib Pajak */
+.navbar-user {
+  background-color: #ffffff;
+  border-bottom: 2px solid var(--border-color);
+  padding: 0.8rem 1rem;
+}
+
+.navbar-brand-logo {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--primary-navy) !important;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.navbar-user .nav-link {
+  font-weight: 600;
+  color: var(--text-dark);
+  padding: 0.5rem 1rem !important;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.navbar-user .nav-link:hover,
+.navbar-user .nav-link.active {
+  color: var(--accent-teal);
+  background-color: var(--accent-teal-light);
+}
+
+/* Admin Sidebar Layout */
+.admin-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+.admin-sidebar {
+  width: 260px;
+  background-color: var(--primary-navy);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1020;
+  transition: all 0.3s ease;
+  overflow-y: auto;
+}
+
+.admin-sidebar .sidebar-brand {
+  padding: 1.5rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.admin-sidebar .sidebar-menu {
+  list-style: none;
+  padding: 1rem 0.75rem;
+  margin: 0;
+  flex: 1;
+}
+
+.admin-sidebar .menu-item {
+  margin-bottom: 0.35rem;
+}
+
+.admin-sidebar .menu-link {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.75rem 1rem;
+  color: #D1D5DB;
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.admin-sidebar .menu-link:hover,
+.admin-sidebar .menu-link.active {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.15);
+  font-weight: 600;
+}
+
+.admin-sidebar .menu-link.active {
+  border-left: 4px solid var(--accent-yellow);
+  background: linear-gradient(90deg, rgba(242, 177, 52, 0.18) 0%, rgba(255, 255, 255, 0.05) 100%);
+}
+
+.admin-main {
+  flex: 1;
+  margin-left: 260px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--bg-light);
+}
+
+.admin-topbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.85rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1010;
+}
+
+.admin-content {
+  padding: 1.75rem;
+  flex: 1;
+}
+
+/* Format Rupiah & Tabel Rapi */
+.table-custom {
+  background-color: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.table-custom th {
+  background-color: #F8FAFC;
+  color: var(--text-dark);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0.9rem 1rem;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.table-custom td {
+  padding: 0.9rem 1rem;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.92rem;
+}
+
+.text-rupiah {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Gamified Alert Box */
+.alert-gamified {
+  background: linear-gradient(135deg, #12355B 0%, #1A4B7D 100%);
+  color: #ffffff;
+  border: 2px solid var(--accent-yellow);
+  border-radius: 12px;
+  padding: 1.25rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.alert-gamified::after {
+  content: "★";
+  font-family: var(--font-pixel);
+  position: absolute;
+  right: -10px;
+  bottom: -20px;
+  font-size: 6rem;
+  color: rgba(242, 177, 52, 0.12);
+  pointer-events: none;
+}
+
+/* Form Styles & Focus Indicator */
+.form-control:focus, .form-select:focus {
+  border-color: var(--accent-teal);
+  box-shadow: 0 0 0 0.25rem rgba(31, 163, 122, 0.25);
+}
+
+/* Bukti Bayar Preview Box */
+.preview-box {
+  width: 100%;
+  max-height: 280px;
+  border: 2px dashed var(--border-color);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #F8FAFC;
+  overflow: hidden;
+  position: relative;
+}
+
+.preview-box img {
+  max-width: 100%;
+  max-height: 270px;
+  object-fit: contain;
+}
+
+/* Footer */
+.footer-main {
+  background-color: #ffffff;
+  border-top: 1px solid var(--border-color);
+  padding: 1.5rem 0;
+  margin-top: auto;
+}
+
+/* Responsivitas Mobile & Tablet */
+@media (max-width: 991.98px) {
+  .admin-sidebar {
+    transform: translateX(-100%);
+  }
+  .admin-main {
+    margin-left: 0;
+  }
+}
+
+/* Cetak / Print Styling Khusus Laporan */
+@media print {
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print,
+  .admin-sidebar,
+  .admin-topbar,
+  .btn,
+  .pagination,
+  .dataTables_filter,
+  .dataTables_info,
+  .navbar,
+  footer {
+    display: none !important;
+  }
+  .admin-main {
+    margin-left: 0 !important;
+    padding: 0 !important;
+  }
+  .admin-content {
+    padding: 0 !important;
+  }
+  .card-custom {
+    border: none !important;
+    box-shadow: none !important;
+  }
+  .kop-surat-print {
+    display: block !important;
+    text-align: center;
+    border-bottom: 3px double #000000;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+  }
+  .table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+  }
+  .table th, .table td {
+    border: 1px solid #000000 !important;
+    color: #000000 !important;
+    padding: 6px 8px !important;
+    font-size: 11pt !important;
+  }
+  .badge-status {
+    border: 1px solid #000000 !important;
+    color: #000000 !important;
+    background: transparent !important;
+  }
+}
+
+.kop-surat-print {
+  display: none;
+}

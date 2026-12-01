@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | SIPO-UMKM </title>
+  
+  <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- Custom CSS (Plus Jakarta Sans & Pixel Fonts) -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+
+  <!-- ================= NAVBAR USER ================= -->
+  <nav class="navbar navbar-expand-lg navbar-user sticky-top">
+    <div class="container">
+      <a class="navbar-brand navbar-brand-logo" href="dashboard.html">
+        <div class="bg-primary text-white rounded p-2 d-flex align-items-center justify-content-center" style="width: 36px; height: 36px; background-color: var(--primary-navy) !important;">
+          <i class="bi bi-wallet2 fs-6"></i>
+        </div>
+        <div>
+          <span class="font-pixel fs-6 text-dark fw-bold d-block">SIPO-UMKM</span>
+          <small class="text-muted d-block" style="font-size: 0.65rem; margin-top: -3px;">Portal Pajak UMKM</small>
+        </div>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navUserMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navUserMenu">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+          <li class="nav-item">
+            <a class="nav-link active" href="dashboard.html"><i class="bi bi-speedometer2 me-1"></i> Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="hitung-pajak.html"><i class="bi bi-calculator me-1"></i> Hitung Pajak</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="bayar-pajak.html"><i class="bi bi-credit-card me-1"></i> Bayar Pajak</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="riwayat.html"><i class="bi bi-clock-history me-1"></i> Riwayat</a>
+          </li>
+        </ul>
+
+        <!-- Profil Pengguna Aktif & Logout -->
+        <div class="d-flex align-items-center gap-3">
+          <div class="text-end d-none d-sm-block">
+            <div id="userDisplayNama" class="fw-bold text-dark small">Pembayar Pajak!</div>
+            <div id="userDisplayNpwp" class="text-muted" style="font-size: 0.72rem;">NPWP: 31.456.789.0-412.000</div>
+          </div>
+          <div class="dropdown">
+            <button class="btn btn-outline-secondary dropdown-toggle d-flex align-items-center gap-2 py-1 px-2 rounded-pill" type="button" data-bs-toggle="dropdown">
+              <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width: 30px; height: 30px; background-color: var(--primary-navy) !important;">
+                <i class="bi bi-person-fill"></i>
+              </div>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+              <li><h6 class="dropdown-header">Akun Simulasi</h6></li>
+              <li><a class="dropdown-item" href="../index.html"><i class="bi bi-arrow-left-circle me-2"></i>Halaman Depan</a></li>
+              <li><a class="dropdown-item" href="#" onclick="logout()"><i class="bi bi-box-arrow-right me-2 text-danger"></i>Keluar</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= KONTEN DASHBOARD ================= -->
+  <main class="container py-4 flex-grow-1">
+    
+    <!-- Welcome Banner & Gamified Level -->
+    <div class="alert-gamified mb-4 shadow-sm">
+      <div class="row align-items-center g-3">
+        <div class="col-md-8">
+          <div class="d-flex flex-wrap gap-2 mb-2">
+            <span id="badgeLevelPajak" class="badge-pixel badge-pixel-level">RANK: JAWARA PAJAK ★</span>
+            <span id="badgeXp" class="badge-pixel badge-pixel-xp">1,450 XP KEPATUHAN</span>
+          </div>
+          <h3 class="fw-bold text-white mb-1">
+            Selamat Datang, <span id="welcomeMerchant">Warung Bu Sari</span>!
+          </h3>
+          <p class="text-light opacity-75 small mb-0">
+            Terima kasih telah taat menyetor PPh Final 0,5%. Kepatuhan pajak Anda mendukung pembangunan ekonomi nasional!
+          </p>
+        </div>
+        <div class="col-md-4 text-md-end">
+          <a href="hitung-pajak.html" class="btn btn-yellow btn-pixel">
+            <i class="bi bi-lightning-charge-fill me-1"></i> HITUNG PAJAK BULAN INI
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alert Info Jatuh Tempo -->
+    <div class="alert alert-warning border-warning d-flex align-items-center justify-content-between p-3 rounded-3 mb-4 shadow-sm" role="alert">
+      <div class="d-flex align-items-center gap-3">
+        <div class="fs-3 text-warning">
+          <i class="bi bi-calendar-event-fill"></i>
+        </div>
+        <div>
+          <div class="fw-bold text-dark">Batas Waktu Pembayaran PPh Final Masa Pajak Terakhir</div>
+          <div class="small text-secondary">
+            Batas akhir penyetoran PPh Final Masa Oktober 2026 adalah <strong>15 November 2026</strong>. Hindari denda administrasi keterlambatan.
+          </div>
+        </div>
+      </div>
+      <a href="bayar-pajak.html" class="btn btn-sm btn-outline-dark fw-bold text-nowrap d-none d-md-inline-block">
+        Setor Sekarang
+      </a>
+    </div>
+
+    <!-- 3 Stat Card Ringkasan -->
+    <div class="row g-3 mb-4">
+      
+      <!-- Card 1: Estimasi Pajak Terutang Bulan Ini -->
+      <div class="col-md-4">
+        <div class="card-custom p-4 h-100 bg-white">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <span class="text-muted small fw-semibold text-uppercase">Pajak Terutang (Bulan Ini)</span>
+            <div class="p-2 rounded bg-success-subtle text-success">
+              <i class="bi bi-calculator-fill fs-5"></i>
+            </div>
+          </div>
+          <div id="cardEstimasiPajak" class="fs-3 fw-bold text-dark mb-1">Rp 140.000</div>
+          <div class="small text-muted d-flex align-items-center gap-1">
+            <span>Omzet: <strong id="cardOmzetBulan">Rp 28.000.000</strong></span>
+            <span class="badge bg-light text-dark border">Tarif 0,5%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Status Pembayaran Terakhir -->
+      <div class="col-md-4">
+        <div class="card-custom p-4 h-100 bg-white">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <span class="text-muted small fw-semibold text-uppercase">Status Bayar Terakhir</span>
+            <div class="p-2 rounded bg-warning-subtle text-warning-emphasis">
+              <i class="bi bi-receipt-cutoff fs-5"></i>
+            </div>
+          </div>
+          <div id="cardStatusTerakhir" class="my-1">
+            <span class="badge-status menunggu"><i class="bi bi-clock-history"></i> Menunggu Verifikasi</span>
+          </div>
+          <div id="cardDetailTerakhir" class="small text-muted mt-2">
+            Billing: <span class="font-pixel-sub text-dark">019283746501901</span> (12 Okt 2026)
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Total Pajak Terverifikasi Tahun Ini -->
+      <div class="col-md-4">
+        <div class="card-custom p-4 h-100 bg-white">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <span class="text-muted small fw-semibold text-uppercase">Total Disetor (Tahun 2026)</span>
+            <div class="p-2 rounded bg-primary-subtle text-primary">
+              <i class="bi bi-piggy-bank-fill fs-5"></i>
+            </div>
+          </div>
+          <div id="cardTotalDisetor" class="fs-3 fw-bold text-dark mb-1">Rp 1.485.000</div>
+          <div class="small text-success fw-semibold">
+            <i class="bi bi-check-all"></i> Sesuai Rekapitulasi Tahunan UMKM
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Quick Actions & Pembayaran Terkini -->
+    <div class="row g-4">
+      
+      <!-- Kolom Kiri: Tabel Pembayaran Terkini User -->
+      <div class="col-lg-8">
+        <div class="card-custom p-4 bg-white">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+              <h5 class="fw-bold text-dark mb-0">Riwayat Pembayaran Terkini</h5>
+              <small class="text-muted">3 Transaksi terakhir akun Anda</small>
+            </div>
+            <a href="riwayat.html" class="btn btn-sm btn-outline-primary fw-semibold">
+              Lihat Semua <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-custom align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>Kode Billing</th>
+                  <th>Masa Pajak</th>
+                  <th class="text-end">Nominal</th>
+                  <th>Metode</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="tableRiwayatTerkini">
+                <!-- Di-render oleh JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Panduan Cepat & Gamifikasi Badges -->
+      <div class="col-lg-4">
+        <div class="card-custom p-4 bg-white mb-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="badge-pixel bg-dark text-warning">✦ TROPHY ROOM ✦</span>
+          </div>
+          <h6 class="fw-bold text-dark">Lencana Kepatuhan</h6>
+          <p class="text-muted small">
+            Dapatkan lencana digital setiap Anda menuntaskan kewajiban pajak bulanan tepat waktu:
+          </p>
+
+          <div class="d-flex flex-column gap-2">
+            <div class="p-2 rounded bg-light border d-flex align-items-center gap-3">
+              <div class="fs-3 text-warning"><i class="bi bi-award-fill"></i></div>
+              <div>
+                <div class="fw-bold small text-dark">Wajib Pajak Disiplin</div>
+                <div class="text-muted" style="font-size: 0.75rem;">Membayar sebelum tanggal 10</div>
+              </div>
+            </div>
+            <div class="p-2 rounded bg-light border d-flex align-items-center gap-3">
+              <div class="fs-3 text-success"><i class="bi bi-patch-check-fill"></i></div>
+              <div>
+                <div class="fw-bold small text-dark">Digital Saver</div>
+                <div class="text-muted" style="font-size: 0.75rem;">Menggunakan metode QRIS instan</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-custom p-4 bg-white">
+          <h6 class="fw-bold text-dark mb-2">Butuh Bantuan Pajak?</h6>
+          <p class="text-muted small mb-3">
+            Jika nominal omzet atau bukti bayar mengalami kendala, hubungi kanal edukasi Kring Pajak atau kirim pertanyaan ke admin.
+          </p>
+          <a href="hitung-pajak.html" class="btn btn-outline-dark w-100 btn-sm fw-semibold">
+            <i class="bi bi-question-circle me-1"></i> Buka Simulasi Hitung
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer-main">
+    <div class="container text-center">
+      <small class="text-muted">
+        SIP-UMKM &copy; 2026 &bull; Sistem Informasi Pajak Online untuk Usaha Mikro, Kecil, dan Menengah
+      </small>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Core Script SIP-UMKM -->
+  <script src="../js/app.js"></script>
+
+  <!-- Logic Halaman Dashboard User -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const user = getCurrentUser();
+      
+      // Jika belum login atau bukan role user, arahkan ke landing page
+      if (!user || user.role !== 'user') {
+        window.location.href = '../index.html';
+        return;
+      }
+
+      // Render info profil
+      document.getElementById('userDisplayNama').textContent = user.namaUsaha;
+      document.getElementById('userDisplayNpwp').textContent = `NPWP: ${user.npwp}`;
+      document.getElementById('welcomeMerchant').textContent = user.namaUsaha;
+      if (user.levelPajak) {
+        document.getElementById('badgeLevelPajak').textContent = `RANK: ${user.levelPajak}`;
+      }
+      if (user.xp) {
+        document.getElementById('badgeXp').textContent = `${user.xp} XP KEPATUHAN`;
+      }
+
+      // Ambil transaksi user ini
+      const listTransaksi = JSON.parse(localStorage.getItem(STORAGE_KEYS.TRANSAKSI) || '[]');
+      const userTrx = listTransaksi.filter(t => t.npwp === user.npwp || t.namaUsaha === user.namaUsaha);
+
+      // 1. Status pembayaran terakhir
+      if (userTrx.length > 0) {
+        const latest = userTrx[0];
+        document.getElementById('cardStatusTerakhir').innerHTML = renderBadgeStatus(latest.status);
+        document.getElementById('cardDetailTerakhir').innerHTML = `
+          Billing: <span class="font-pixel-sub text-dark">${latest.kodeBilling}</span> (${latest.tanggalBayar})
+        `;
+      }
+
+      // 2. Total disetor terverifikasi
+      const totalVerif = userTrx
+        .filter(t => t.status === 'Terverifikasi')
+        .reduce((sum, item) => sum + (item.nominalPajak || 0), 0);
+      document.getElementById('cardTotalDisetor').textContent = formatRupiah(totalVerif);
+
+      // 3. Estimasi pajak bulan ini dari data profil UMKM
+      const listUmkm = JSON.parse(localStorage.getItem(STORAGE_KEYS.UMKM) || '[]');
+      const currentUmkm = listUmkm.find(u => u.npwp === user.npwp) || listUmkm[0];
+      const tarifAktif = getActiveTarif();
+      
+      const omzetEst = currentUmkm ? currentUmkm.omzetRataRata : 25000000;
+      const pajakEst = Math.round(omzetEst * (tarifAktif / 100));
+
+      document.getElementById('cardOmzetBulan').textContent = formatRupiah(omzetEst);
+      document.getElementById('cardEstimasiPajak').textContent = formatRupiah(pajakEst);
+
+      // 4. Render tabel 3 pembayaran terkini
+      const tbody = document.getElementById('tableRiwayatTerkini');
+      tbody.innerHTML = '';
+
+      if (userTrx.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted py-3">Belum ada riwayat pembayaran.</td></tr>`;
+      } else {
+        userTrx.slice(0, 3).forEach(trx => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><span class="font-pixel-sub text-primary fw-bold">${trx.kodeBilling}</span></td>
+            <td>${trx.bulan} ${trx.tahun}</td>
+            <td class="text-rupiah text-end">${formatRupiah(trx.nominalPajak)}</td>
+            <td><small class="text-muted">${trx.metodeBayar}</small></td>
+            <td>${renderBadgeStatus(trx.status)}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
